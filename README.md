@@ -5,6 +5,17 @@ LaTeX-шаблон статьи для сборника НИТУ «МИСиС»:
 
 Шаблон воспроизводит оформление эталонной статьи. **Параметры вёрстки заданы в `misisarticle.cls`** — в `.tex`-файле остаётся текст и команды титула.
 
+## Эксперименты статьи
+
+Числа раздела «Результаты» и рисунки `figures/res_*.png` получены скриптом `scripts/experiments.py`
+(нужны numpy, scipy, matplotlib; около полутора минут на CPU):
+
+```bash
+python scripts/experiments.py          # results/results.json и рисунки
+python scripts/experiments.py --check  # повторный прогон и сверка SHA-256 с results/results.json
+python scripts/make_figures.py         # иллюстрация к рис. 1 (по формуле, не эксперимент)
+```
+
 ## Быстрый старт
 
 1. Откройте `article.tex`.
