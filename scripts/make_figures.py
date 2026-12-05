@@ -1,7 +1,8 @@
 """Построение иллюстративных рисунков к статье.
 
-Рисунки строятся по аналитическим формулам (не являются результатами
-эксперимента) и поясняют выдвигаемые в разделе «Методы» гипотезы.
+Рисунок 1 строится по аналитической формуле (не является результатом
+эксперимента) и поясняет режимы градиентного спуска. Рисунки с результатами
+эксперимента строит scripts/experiments.py.
 
 Запуск:  python scripts/make_figures.py   (из корня репозитория)
 """
@@ -85,29 +86,6 @@ def fig_gd_step_sizes() -> None:
     plt.close(fig)
 
 
-# ---------------------------------------------------------------------------
-# Рисунок 2. Ожидаемая ошибка МНК на новых данных в зависимости от n и sigma
-# E[MSE_test] = sigma^2 * (1 + d / (n - d - 1)),  x ~ N(0, I_d)
-# ---------------------------------------------------------------------------
-def fig_sample_size_noise() -> None:
-    d = 10
-    n = np.arange(d + 3, 301)
-    fig, ax = plt.subplots(figsize=(3.6, 2.6))
-    for sigma, c in zip([0.5, 1.0, 1.5], COLORS):
-        risk = sigma ** 2 * (1 + d / (n - d - 1))
-        ax.plot(n, risk, color=c, lw=1.4, label=rf"$\sigma = {str(sigma).replace('.', '{,}')}$")
-        ax.axhline(sigma ** 2, color=c, lw=0.7, ls="--")
-    ax.set_yscale("log")
-    ax.set_xlabel("объём обучающей выборки $n$")
-    ax.set_ylabel("ожидаемая MSE на новых данных")
-    ax.set_title(f"Линейная регрессия, $d = {d}$")
-    ax.legend(frameon=False, fontsize=8)
-    fig.tight_layout()
-    fig.savefig(OUT / "sample_size_noise.png", dpi=300)
-    plt.close(fig)
-
-
 if __name__ == "__main__":
     fig_gd_step_sizes()
-    fig_sample_size_noise()
     print("Рисунки сохранены в", OUT)
