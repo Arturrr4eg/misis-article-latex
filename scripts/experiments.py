@@ -335,7 +335,7 @@ def exp_h5():
             for s in SEEDS:
                 rng = np.random.default_rng(s)
                 Xtr, ytr = mixture(n, d, delta, rng)
-                flip = rng.random(n) < rho      # шум только в обучающих метках
+                flip = rng.random(n) < rho      # шум в обучающих метках; валидационные ниже зашумляются так же
                 ytr_noisy = np.where(flip, 1 - ytr, ytr)
                 Xv, yv = mixture(n_val, d, delta, rng)
                 yv_noisy = np.where(rng.random(n_val) < rho, 1 - yv, yv)

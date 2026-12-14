@@ -14,7 +14,10 @@ LaTeX-шаблон статьи для сборника НИТУ «МИСиС»:
 python scripts/experiments.py          # results/results.json и рисунки
 python scripts/experiments.py --check  # повторный прогон и сверка SHA-256 с results/results.json
 python scripts/make_figures.py         # иллюстрация к рис. 1 (по формуле, не эксперимент)
+python scripts/export_data.py          # наборы данных статьи в data/ (CSV)
 ```
+
+Описание наборов данных — в [`data/README.md`](data/README.md).
 
 ## Быстрый старт
 
