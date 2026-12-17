@@ -290,6 +290,9 @@ def exp_h4():
 H5_RHOS = [0.0, 0.1, 0.2, 0.3]
 H5_NS = [100, 400, 1600]
 H5_MODELS = ["kNN, k=1", "kNN, k=15", "логистическая регрессия"]
+# Подписи на рисунке: названия методов по-русски, в одном стиле.
+H5_LABELS = {"kNN, k=1": "1 ближайший сосед", "kNN, k=15": "15 ближайших соседей",
+             "логистическая регрессия": "логистическая регрессия"}
 
 
 def mixture(n, d, delta, rng):
@@ -411,7 +414,7 @@ def make_figures(res):
     a1.yaxis.set_major_formatter(comma)
     a1.set_xlabel(r"темп обучения $\eta L$")
     a1.set_ylabel("скорость сходимости")
-    a1.set_title("H1: скорость сходимости ГС")
+    a1.set_title("H1: скорость градиентного спуска")
     a1.legend(fontsize=7, loc="lower left")
 
     rows = res["h2"]["rows"]
@@ -442,7 +445,7 @@ def make_figures(res):
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel(r"объём обучающей выборки $n$")
-    ax.set_ylabel("MSE на новых данных")
+    ax.set_ylabel("ошибка на новых данных")
     ax.set_title(rf"H4: линейная регрессия, $d={d}$")
     ax.legend(fontsize=7)
     fig.tight_layout()
@@ -455,7 +458,7 @@ def make_figures(res):
     for m, c in zip(H5_MODELS, C):
         p = [r for r in rows if r["model"] == m and r["n"] == 400]
         a1.errorbar([r["rho"] for r in p], [r["G"][0] for r in p], yerr=[r["G"][1] for r in p],
-                    fmt="-o", ms=4, color=c, capsize=2, label=m)
+                    fmt="-o", ms=4, color=c, capsize=2, label=H5_LABELS[m])
         p = [r for r in rows if r["model"] == m and r["rho"] == 0.2]
         a2.errorbar([r["n"] for r in p], [r["G"][0] for r in p], yerr=[r["G"][1] for r in p],
                     fmt="-o", ms=4, color=c, capsize=2, label=m)
@@ -491,9 +494,13 @@ def digest(res):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="повторить прогон и сверить хэш")
+    ap.add_argument("--figures-only", action="store_true", help="перерисовать рисунки по results/results.json")
     args = ap.parse_args()
     RES.mkdir(exist_ok=True)
     FIG.mkdir(exist_ok=True)
+    if args.figures_only:
+        make_figures(json.loads((RES / "results.json").read_text(encoding="utf-8")))
+        return
     res = run_all()
     h = digest(res)
     if args.check:
